@@ -147,13 +147,33 @@ for (let i = 0; i < data.length; i++) {
     }
 }
 
-console.log(frequency);
-
-// Get all unique numbers
 const keys = Object.keys(frequency);
+
+let first = null;
+let second = null;
+let third = null;
 
 for (let i = 0; i < keys.length; i++) {
     let num = keys[i];
 
-    console.log(num + " appears " + frequency[num] + " times");
+    if (first === null || frequency[num] > frequency[first]) {
+        third = second;
+        second = first;
+        first = num;
+    } else if (second === null || frequency[num] > frequency[second]) {
+        third = second;
+        second = num;
+    } else if (third === null || frequency[num] > frequency[third]) {
+        third = num;
+    }
 }
+
+console.log("Total numbers: " + data.length);
+
+console.log(first + " appears " + frequency[first] + " times");
+console.log(second + " appears " + frequency[second] + " times");
+console.log(third + " appears " + frequency[third] + " times");
+
+let result = Number(first) * Number(second) * Number(third);
+
+console.log("Final answer: " + result);
