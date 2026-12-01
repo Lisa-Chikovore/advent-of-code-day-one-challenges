@@ -177,3 +177,33 @@ console.log(third + " appears " + frequency[third] + " times");
 let result = Number(first) * Number(second) * Number(third);
 
 console.log("Final answer: " + result);
+
+
+let leastFirst = null;
+let leastSecond = null;
+let leastThird = null;
+
+for (let i = 0; i < keys.length; i++) {
+    let num = keys[i];
+
+    if (leastFirst === null || frequency[num] < frequency[leastFirst]) {
+        leastThird = leastSecond;
+        leastSecond = leastFirst;
+        leastFirst = num;
+
+    } else if (leastSecond === null || frequency[num] < frequency[leastSecond]) {
+        leastThird = leastSecond;
+        leastSecond = num;
+
+    } else if (leastThird === null || frequency[num] < frequency[leastThird]) {
+        leastThird = num;
+    }
+}
+
+console.log(leastFirst + " appears " + frequency[leastFirst] + " times");
+console.log(leastSecond + " appears " + frequency[leastSecond] + " times");
+console.log(leastThird + " appears " + frequency[leastThird] + " times");
+
+let leastResult = Number(leastFirst) * Number(leastSecond) * Number(leastThird);
+
+console.log("Part 2 answer: " + leastResult);
