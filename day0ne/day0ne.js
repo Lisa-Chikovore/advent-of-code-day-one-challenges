@@ -135,4 +135,25 @@ const data = [
     885, 929, 109, 686, 644, 874, 134, 126
 ];
 
+const frequency = {};
 
+for (let i = 0; i < data.length; i++) {
+    let num = data[i];
+
+    if (frequency[num] === undefined) {
+        frequency[num] = 1;
+    } else {
+        frequency[num]++;
+    }
+}
+
+console.log(frequency);
+
+// Get all unique numbers
+const keys = Object.keys(frequency);
+
+for (let i = 0; i < keys.length; i++) {
+    let num = keys[i];
+
+    console.log(num + " appears " + frequency[num] + " times");
+}
